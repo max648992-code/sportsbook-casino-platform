@@ -42,7 +42,7 @@ const SocketProvider = ({ children }: SocketProviderProps) => {
                 console.log('--notification---', data);
             });
         }
-    }, []);
+    }, [accessToken, dispatch, logout]);
 
     const cleanUp = () => {
         setSocket((current) => {
