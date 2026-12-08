@@ -1,34 +1,25 @@
 import * as Yup from 'yup';
 import { useTranslate } from 'locales';
 import { useEffect, useMemo, useState } from 'react';
-// form
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-// @mui
 import CloseIcon from '@mui/icons-material/Close';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
-import { IconButton, MenuItem, Stack, Typography } from '@mui/material';
-// components
+import { IconButton, Stack, Typography } from '@mui/material';
 import ColorButton from 'components/ColorButton';
-import { RHFSelect } from 'components/hook-form';
 import { useSnackbar } from 'components/snackbar';
 import FormProvider from 'components/hook-form/form-provider';
 import RHFTextField from 'components/hook-form/rhf-text-field';
 import { RHFCheckbox } from 'components/hook-form/rhf-checkbox';
 import { useSettingsContext } from 'components/settings';
-// hooks
 import { useAuth } from 'hooks/use-auth-context';
-// store
 import { useSelector } from 'store/store';
-//
 import { CloseButton } from '../component';
 
 type FormValuesProps = {
-    email: string;
-    username: string;
+    phone: string;
     password: string;
-    currencyId: string;
     agreeTerms: boolean;
 };
 
@@ -38,26 +29,17 @@ const SignUpModal = () => {
     const { t } = useTranslate();
     const { enqueueSnackbar } = useSnackbar();
     const { onToggleModal } = useSettingsContext();
-
     const [showPassword, setShowPassword] = useState(false);
 
     const RegisterSchema = Yup.object().shape({
-        email: Yup.string().email().required(t('auth.emailPhoneRequired')),
-        username: Yup.string().required(t('auth.usernameRequired')).min(4).max(15),
-        password: Yup.string().required(t('auth.passwordRequired')),
-        currencyId: Yup.string().required(t('auth.currencyRequired')),
+        phone: Yup.string().required('Cambodia phone number is required'),
+        password: Yup.string().required(t('auth.passwordRequired')).min(8, 'Password must be at least 8 characters'),
         agreeTerms: Yup.boolean().oneOf([true], t('auth.aggrementRequired')).required(t('auth.aggrementRequired'))
     });
 
     const defaultValues = useMemo(
-        () => ({
-            email: '',
-            username: '',
-            password: '',
-            currencyId: currencies[0]?._id,
-            agreeTerms: false
-        }),
-        [currencies]
+        () => ({ phone: '', password: '', agreeTerms: false }),
+        []
     );
 
     const methods = useForm<FormValuesProps>({
@@ -71,20 +53,18 @@ const SignUpModal = () => {
         formState: { isSubmitting }
     } = methods;
 
-    const onSubmit = async (data: any) => {
+    const onSubmit = async (data: FormValuesProps) => {
         try {
-            const inviteCode = localStorage.getItem('betthrob-r');
-            const registerData = {
-                email: data.email,
-                username: data.username,
+            const inviteCode = localStorage.getItem('betthrob-r') || '';
+            await register({
+                phone: data.phone,
                 password: data.password,
-                currencyId: data.currencyId,
-                inviteCode: inviteCode || ''
-            };
-            await register(registerData);
+                currencyId: currencies?.[0]?._id,
+                inviteCode
+            });
             localStorage.removeItem('betthrob-r');
-            enqueueSnackbar('Successfully registered! Please login');
-            onToggleModal('SIGNIN');
+            enqueueSnackbar('Account created successfully!', { variant: 'success' });
+            onToggleModal('');
         } catch (error: any) {
             enqueueSnackbar(
                 typeof error === 'string' ? error : error.message || 'Something went wrong! Please try again',
@@ -95,7 +75,7 @@ const SignUpModal = () => {
 
     useEffect(() => {
         reset(defaultValues);
-    }, [defaultValues]);
+    }, [defaultValues, reset]);
 
     return (
         <Stack sx={{ position: { sm: 'relative' }, height: '100%', justifyContent: 'space-between', pb: 3 }}>
@@ -104,7 +84,6 @@ const SignUpModal = () => {
                     <Typography sx={{ fontSize: 18, fontWeight: 800, lineHeight: '1.75rem' }}>
                         {t('auth.signUp')}
                     </Typography>
-
                     <CloseButton
                         sx={{
                             top: { xs: 15, sm: 'auto' },
@@ -119,9 +98,13 @@ const SignUpModal = () => {
 
                 <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
                     <Stack spacing={2}>
-                        <RHFTextField size="small" name="email" placeholder={t('auth.emailPhone')} type="email" />
-                        <RHFTextField size="small" name="username" placeholder={t('auth.username')} type="text" />
-
+                        <RHFTextField
+                            size="small"
+                            name="phone"
+                            placeholder="Cambodia phone number (+855)"
+                            type="tel"
+                            inputProps={{ inputMode: 'tel', autoComplete: 'tel' }}
+                        />
                         <RHFTextField
                             size="small"
                             name="password"
@@ -139,15 +122,6 @@ const SignUpModal = () => {
                                 )
                             }}
                         />
-
-                        <RHFSelect name="currencyId" placeholder={t('auth.selectCurrency')}>
-                            {currencies.map((currency: any) => (
-                                <MenuItem key={currency._id} value={currency._id}>
-                                    {currency.name}
-                                </MenuItem>
-                            ))}
-                        </RHFSelect>
-
                         <RHFCheckbox
                             name="agreeTerms"
                             label={
@@ -156,7 +130,6 @@ const SignUpModal = () => {
                                 </Typography>
                             }
                         />
-
                         <ColorButton
                             loading={isSubmitting}
                             type="submit"
@@ -164,7 +137,6 @@ const SignUpModal = () => {
                         >
                             {t('auth.signUp')}
                         </ColorButton>
-
                         <Typography sx={{ color: 'text.primary', fontSize: 14, fontWeight: 600 }}>
                             {t('auth.haveAccount')}{' '}
                             <Typography
@@ -179,29 +151,6 @@ const SignUpModal = () => {
                     </Stack>
                 </FormProvider>
             </Stack>
-
-            {/* <Stack
-                direction="column"
-                gap={1.5}
-                mt={{ xs: 2, sm: 0 }}
-                px={3}
-            >
-                <Stack direction="row" alignItems="center" width="100%">
-                    <Divider sx={{ flex: 1, borderColor: 'divider' }} />
-                    <Typography sx={{ color: 'text.secondary', mx: 1.5, fontSize: 14, fontWeight: 600 }}>
-                        {t('auth.signInWith')}
-                    </Typography>
-                    <Divider sx={{ flex: 1, borderColor: 'divider' }} />
-                </Stack>
-
-                <Stack direction="row" justifyContent="space-between">
-                    {['Google', 'Twitter', 'Telegram', 'Discord', 'WhatsApp'].map((social) => (
-                        <SocialLoginButton key={social}>
-
-                        </SocialLoginButton>
-                    ))}
-                </Stack>
-            </Stack> */}
         </Stack>
     );
 };
