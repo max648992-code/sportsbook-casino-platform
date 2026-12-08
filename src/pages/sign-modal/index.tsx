@@ -83,17 +83,6 @@ const SignModal = () => {
                         >
                             NANGAI VIP
                         </Typography>
-                        <Box
-                            component="img"
-                            src="/logo.svg"
-                            alt="bet-throb"
-                            sx={{
-                                position: 'absolute',
-                                left: 14,
-                                top: 25,
-                                height: { xs: 27, sm: 32 }
-                            }}
-                        />
                         <Stack
                             width="100%"
                             direction="column"
