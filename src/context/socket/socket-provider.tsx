@@ -45,7 +45,10 @@ const SocketProvider = ({ children }: SocketProviderProps) => {
     }, []);
 
     const cleanUp = () => {
-        setSocket(null);
+        setSocket((current) => {
+            current?.disconnect();
+            return null;
+        });
     };
 
     const connect = (token: string) => {
@@ -60,11 +63,14 @@ const SocketProvider = ({ children }: SocketProviderProps) => {
     };
 
     useEffect(() => {
-        const token = localStorage.getItem('betthrob-accessToken');
-        connect(token ?? '');
-        return () => cleanUp();
+        if (!isLogined || !accessToken || !HOST_API_KEY) {
+            cleanUp();
+            return;
+        }
+        const socketInstance = connect(accessToken);
+        return () => socketInstance.disconnect();
         // eslint-disable-next-line
-    }, [isLogined]);
+    }, [isLogined, accessToken]);
 
     return <SocketContext.Provider value={{ socket }}> {children}</SocketContext.Provider>;
 };
