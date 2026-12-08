@@ -78,17 +78,11 @@ const SignModal = () => {
                                 objectFit: { xs: 'unset', sm: 'cover' }
                             }}
                         />
-                        <Box
-                            component="img"
-                            src="/logo.svg"
-                            alt="bet-throb"
-                            sx={{
-                                position: 'absolute',
-                                left: 14,
-                                top: 25,
-                                height: { xs: 27, sm: 32 }
-                            }}
-                        />
+                        <Typography
+                            sx={{ position: 'absolute', left: 14, top: 22, fontSize: 22, fontWeight: 900, letterSpacing: 1.2, color: '#ffffff' }}
+                        >
+                            NANGAI VIP
+                        </Typography>
                         <Box
                             component="img"
                             src="/logo.svg"
