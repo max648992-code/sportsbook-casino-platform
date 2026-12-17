@@ -20,9 +20,17 @@ Deno.serve(async (req: Request) => {
   if (!token) return json({ error: "Authentication required" }, 401);
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  let defaultPublishableKey = "";
+  try {
+    const keys = JSON.parse(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS") ?? "{}");
+    defaultPublishableKey = keys.default ?? "";
+  } catch {
+    defaultPublishableKey = "";
+  }
   const publishableKey =
     Deno.env.get("SUPABASE_ANON_KEY") ??
-    Deno.env.get("SUPABASE_PUBLISHABLE_KEY");
+    Deno.env.get("SUPABASE_PUBLISHABLE_KEY") ??
+    defaultPublishableKey;
 
   if (!supabaseUrl || !publishableKey) {
     return json({ error: "Function auth configuration is unavailable" }, 503);
