@@ -470,5 +470,19 @@
     "exclusiveVipBonus": "Exclusive VIP Bonus",
     "discoverGamingExperience": "Discover the ultimate gaming experience"
   },
-  "play_center": "Play Center"
+  "play_center": "Play Center",
+  "phone_signin_label": "Cambodia phone number (+855)",
+  "phone_required": "Cambodia phone number is required",
+  "account_created": "Account created successfully!",
+  "signup_min_password": "Password must be at least 8 characters",
+  "password_recovery_title": "Password recovery",
+  "password_recovery_help": "Password recovery by phone is not enabled because this website is configured without SMS verification. Please contact the platform administrator for help recovering your account.",
+  "back_to_login": "Back to Login",
+  "active_sessions_unavailable": "Active session details are not available yet.",
+  "new_to_nangai": "New to NANGAI VIP?",
+  "verify_now": "Verify Now",
+  "review_time": "Review time",
+  "few_minutes": "Few mins",
+  "verification_pending": "Pending",
+  "verification_notice": "Identity document verification is not available yet."
 }
