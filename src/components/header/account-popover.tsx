@@ -42,50 +42,10 @@ export default function AccountPopover() {
 
     const accountOptions = [
         {
-            label: t('dropMenu.wallet'),
-            icon: '/assets/icons/wallet.svg',
-            linkTo: paths.wallet.balance
-        },
-        {
-            label: t('dropMenu.deposit'),
-            icon: '/assets/icons/deposit.svg',
-            linkTo: paths.wallet.deposit
-        },
-        {
-            label: t('dropMenu.withdraw'),
-            icon: '/assets/icons/withdraw.svg',
-            linkTo: paths.wallet.withdraw
-        },
-        {
-            label: t('dropMenu.bonus_list'),
-            icon: '/assets/icons/bonus.svg',
-            linkTo: paths.wallet.bonus
-        },
-        {
-            label: t('dropMenu.transactions'),
-            icon: '/assets/icons/transaction.svg',
-            linkTo: paths.wallet.transaction
-        },
-        {
-            label: t('dropMenu.bet_history'),
-            icon: '/assets/icons/history.svg',
-            linkTo: paths.wallet.betHistory
-        },
-        {
-            label: t('dropMenu.vip_club'),
-            icon: '/assets/icons/vip.svg',
-            linkTo: paths.vip.root
-        },
-        {
             label: t('dropMenu.my_profile'),
             icon: '/assets/icons/profile.svg',
             onClick: () => setOpenProfile('my-profile')
         },
-        // {
-        //     label: t('dropMenu.affiliate'),
-        //     icon: '/assets/icons/affiliate.svg',
-        //     linkTo: paths.affiliate.dashboard
-        // },
         {
             label: t('dropMenu.global_settings'),
             icon: '/assets/icons/setting.svg',
