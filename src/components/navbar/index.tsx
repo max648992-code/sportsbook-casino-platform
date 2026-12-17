@@ -328,7 +328,6 @@ const Navbar = memo(({ open }: NavProps) => {
     const pathname = usePathname();
     const { t } = useTranslate();
     const { isLogined } = useAuth();
-    const { modal, onToggleModal } = useSettingsContext();
 
     const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>({});
 
@@ -371,79 +370,6 @@ const Navbar = memo(({ open }: NavProps) => {
                     sx={{ minHeight: `calc(100vh - ${88}px)`, overflow: 'hidden' }}
                 >
                     <Stack direction="column" gap={0.5}>
-                        <Box
-                            sx={{
-                                gap: 0.5,
-                                display: 'flex',
-                                borderRadius: 2,
-                                flexDirection: 'column'
-                            }}
-                        >
-                            <ListItem disablePadding>
-                                <ListItemButton
-                                    onClick={() => {
-                                        onToggleModal(isLogined ? 'SPIN' : 'SIGNIN');
-                                    }}
-                                    sx={{
-                                        px: open ? 0.5 : 0.25,
-                                        height: 40,
-                                        borderRadius: 2,
-                                        background:
-                                            modal === 'SPIN'
-                                                ? 'linear-gradient(90deg,#23ee8833,#23ee8800),rgba(255, 255, 255, .05)'
-                                                : 'transparent',
-                                        '&:hover': {
-                                            background:
-                                                'linear-gradient(90deg,#23ee8833,#23ee8800),rgba(255, 255, 255, .05)'
-                                        }
-                                    }}
-                                >
-                                    <ListItemIcon
-                                        sx={{
-                                            mr: 0.5,
-                                            height: '42px',
-                                            width: '42px',
-                                            position: 'relative',
-                                            pt: 0.5
-                                        }}
-                                    >
-                                        <Box
-                                            component="img"
-                                            src="/assets/spin/spin-round.png"
-                                            sx={{
-                                                position: 'absolute',
-                                                height: 36,
-                                                width: 36,
-                                                left: 0,
-                                                animation: 'rotate linear 2s infinite',
-                                                borderRadius: '50%',
-                                                '@keyframes rotate': {
-                                                    '0%': {
-                                                        transform: 'rotate(0)'
-                                                    },
-                                                    '100%': {
-                                                        transform: 'rotate(360deg)'
-                                                    }
-                                                }
-                                            }}
-                                        />
-                                        <Box
-                                            alt="spin"
-                                            component="img"
-                                            src="/assets/spin/spin.png"
-                                            sx={{
-                                                position: 'absolute',
-                                                height: 'auto',
-                                                width: 18,
-                                                left: 8,
-                                                top: -3
-                                            }}
-                                        />
-                                    </ListItemIcon>
-                                    {open && <ListItemText primary={t('freeSpin.luckySpin')} />}
-                                </ListItemButton>
-                            </ListItem>
-                        </Box>
                         {menuItems.map((item) => (
                             <NavItem
                                 key={item.path}
