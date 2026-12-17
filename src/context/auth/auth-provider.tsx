@@ -65,7 +65,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
         try {
             void loadSiteSetting();
             void loadRecommendGames();
-            dispatch(languageAction(localStorage.getItem('lang') || 'en'));
+            dispatch(languageAction(localStorage.getItem('i18nextLng') || localStorage.getItem('lang') || 'en'));
 
             if (!isSupabaseConfigured) {
                 setSession(null);
