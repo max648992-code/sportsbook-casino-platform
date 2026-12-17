@@ -6,7 +6,6 @@ import { useAuth } from 'hooks/use-auth-context';
 import { ASSETS } from 'utils/axios';
 import ColorButton from 'components/ColorButton';
 import FormProvider, { RHFTextField } from 'components/hook-form';
-import { updateUsername } from 'api';
 import { useSnackbar } from 'components/snackbar';
 
 const StyledAvatar = styled(Avatar)(({ theme }) => ({
@@ -31,7 +30,6 @@ const EditProfile = ({ setOpen }: { setOpen: (open: string | null) => void }) =>
     const onSubmit = async ({ username }: { username: string }) => {
         setLoading(true);
         try {
-            await updateUsername(username);
             await updateUser({ username });
             enqueueSnackbar('Successfully updated username!', { variant: 'success' });
             setOpen(null);
