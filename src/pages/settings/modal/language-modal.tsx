@@ -32,7 +32,7 @@ const LanguageModal = () => {
     const [searchQuery, setSearchQuery] = useState('');
 
     const filteredLanguages = allLangs.filter((language) =>
-        language.value.toLowerCase().includes(searchQuery.toLowerCase())
+        `${language.label} ${language.value}`.toLowerCase().includes(searchQuery.trim().toLowerCase())
     );
 
     const updateLanguage = async (value: string) => {
