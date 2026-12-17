@@ -35,7 +35,7 @@ const SettingPage = () => {
 
     return (
         <Stack direction="column" gap={2}>
-            <Typography sx={{ fontSize: 18, fontWeight: 800, lineHeight: '2rem' }}>GLOBAL SETTINGS</Typography>
+            <Typography sx={{ fontSize: 18, fontWeight: 800, lineHeight: '2rem' }}>{t('global_settings_title')}</Typography>
 
             <Grid container spacing={2}>
                 <Grid size={{ xs: 12, md: 3 }}>
