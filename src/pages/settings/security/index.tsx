@@ -129,7 +129,7 @@ const SecurityPage = () => {
                                 <TableRow>
                                     <TableCell colSpan={5} align="center">
                                         <Typography color="text.secondary">
-                                            Active session details are not available yet.
+                                            {t('active_sessions_unavailable')}
                                         </Typography>
                                     </TableCell>
                                 </TableRow>
