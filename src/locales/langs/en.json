@@ -33,8 +33,8 @@
   "crypto_online_casino": "Crypto Online Casino",
   "help_us_improve_your_experience": "Help us improve your experience",
   "show_more": "Show more",
-  "stay_untamed": "Stay Untamed",
-  "signup&get_welcome_bonus": "Sign Up & Get Welcome Bonus",
+  "stay_untamed": "Play • Learn • Enjoy",
+  "signup&get_welcome_bonus": "Free daily challenges and fun points",
   "exclusive_VIP_bonus": "Exclusive VIP Bonus",
   "recent_big_wins": "Recent Big Wins",
   "all": "All",
@@ -165,28 +165,28 @@
     }
   },
   "footer": {
-    "aboutBetthrob": "About Betthrob",
-    "termsPolicy": "Terms & Policy",
-    "copyright": "© 2025 Betthrob. All rights reserved. No part of this website or its content may be reproduced, distributed, or transmitted in any form or by any means without the prior written permission of Betthrob, except as permitted by applicable law.",
-    "description": "Betthrob is an online gambling platform, focusing on sports betting and casino games, offering players an exciting entertainment experience. The platform provides a variety of betting options, covering sports like football, basketball, and tennis, while also featuring a rich selection of casino games such as slots, poker, and roulette, catering to different player preferences. It emphasizes user experience, supports multiple payment methods, and offers 24/7 customer support to ensure a safe and convenient gambling service at all times."
+    "aboutBetthrob": "About NANGAI VIP",
+    "termsPolicy": "Play Guidelines",
+    "copyright": "© 2026 NANGAI VIP. All rights reserved.",
+    "description": "NANGAI VIP is a free entertainment space with short knowledge, focus and memory challenges. Points are for fun only and have no cash value. They cannot be purchased, transferred or withdrawn. No deposits, wagers or cash prizes are offered."
   },
   "auth": {
     "signIn": "Sign In",
     "signUp": "Sign Up",
-    "emailPhone": "Email / Phone Number",
+    "emailPhone": "Cambodia phone number (+855)",
     "username": "Username",
     "password": "Password",
     "selectCurrency": "Select currency",
     "agreeTerms": "I agree to the User Agreement & confirm I am at least 18 years old",
     "haveAccount": "Already have an account?",
-    "emailPhoneRequired": "Email / Phone is required",
+    "emailPhoneRequired": "Cambodia phone number is required",
     "usernameRequired": "Username is required",
     "passwordRequired": "Password is required",
     "currencyRequired": "Currency is required",
     "aggrementRequired": "Your agreement is required",
     "signInWith": "Log in directly with",
     "forgotPassword": "Forgot your password?",
-    "newToBethrob": "New to BetThrob?",
+    "newToBethrob": "New to NANGAI VIP?",
     "createAccount": "Create Account"
   },
   "payment": {
