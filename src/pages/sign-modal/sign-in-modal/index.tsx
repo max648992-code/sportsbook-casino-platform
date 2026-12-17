@@ -28,7 +28,7 @@ const SignInModal = () => {
     const [showPassword, setShowPassword] = useState(false);
 
     const LoginSchema = Yup.object().shape({
-        phone: Yup.string().required('${t('phone_required')}'),
+        phone: Yup.string().required(t('phone_required')),
         password: Yup.string().required(t('auth.passwordRequired'))
     });
 
