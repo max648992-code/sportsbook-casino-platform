@@ -15,7 +15,7 @@ import { ASSETS } from 'utils/axios';
 const BannerContainer = styled(Box)(({ theme }) => ({
     position: 'relative',
     overflow: 'hidden',
-    borderRadius: theme.shape.borderRadius * 1.5,
+    borderRadius: Number(theme.shape.borderRadius) * 1.5,
     background:
         'radial-gradient(68.72% 68.75% at 50.13% 100%, rgba(34, 233, 167, 0.25) 0%, rgba(155, 232, 73, 0) 100%);',
     backgroundSize: 'cover',
@@ -66,7 +66,7 @@ const ContentContainer = styled(Stack, {
 }));
 
 const PromoBox = styled(Box)(({ theme }) => ({
-    borderRadius: theme.shape.borderRadius * 1.5,
+    borderRadius: Number(theme.shape.borderRadius) * 1.5,
     marginTop: theme.spacing(1.5),
     padding: 0,
     [theme.breakpoints.up('sm')]: {
