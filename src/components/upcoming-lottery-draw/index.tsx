@@ -19,7 +19,7 @@ const LotterySectionItem = styled(Box)(({ theme }) => ({
     flexDirection: 'column',
     justifyContent: 'space-between',
     width: '100%',
-    borderRadius: theme.shape.borderRadius * 1.5,
+    borderRadius: Number(theme.shape.borderRadius) * 1.5,
     padding: theme.spacing(1.5),
     color: theme.palette.text.primary,
     overflow: 'hidden',
