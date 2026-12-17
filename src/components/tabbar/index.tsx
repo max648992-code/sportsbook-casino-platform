@@ -1,18 +1,13 @@
 import { memo, useMemo } from 'react';
 import { useRouter } from 'routes/hook';
 import { useTranslate } from 'locales';
-// @mui
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import { styled } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-// icons
 import { ExploreIcon, MenuIcon } from 'icons';
 import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
 import SettingsIcon from '@mui/icons-material/Settings';
-// components
-
-// ----------------------------------------------------------------------
 
 const StyledBottomNavigation = styled(Box)(({ theme }) => ({
     position: 'fixed',
@@ -41,9 +36,6 @@ const TabItem = styled(Stack)(({ theme }) => ({
     color: theme.palette.text.secondary,
     '&:hover': {
         color: theme.palette.primary.main
-    },
-    '&.active': {
-        color: theme.palette.primary.main
     }
 }));
 
@@ -59,97 +51,36 @@ const Tabbar = ({ navStatus, onHandleNav }: { navStatus: boolean; onHandleNav: V
     const router = useRouter();
 
     const activeTab = useMemo(() => {
-        if (navStatus) {
-            return 'menu';
-        }
-        const current = tabs.find((tab) => location.pathname.startsWith(tab.path || 'explore'));
-        return current?.label || '';
-    }, [location.pathname, navStatus]);
+        if (navStatus) return 'menu';
+        const pathname = window.location.pathname;
+        if (pathname === '/') return 'play_center';
+        return tabs.find((tab) => tab.path && tab.path !== '/' && pathname.startsWith(tab.path))?.label || '';
+    }, [navStatus]);
 
     return (
         <StyledBottomNavigation>
             <Stack direction="row" spacing={0} sx={{ width: 1 }}>
-                <TabItem
-                    direction="column"
-                    alignItems="center"
-                    justifyContent="center"
-                    onClick={() => {
-                        onHandleNav();
-                    }}
-                >
-                    <MenuIcon
-                        sx={{
-                            color: activeTab === 'menu' ? 'primary.main' : 'text.secondary'
-                        }}
-                    />
-                    <TabLabel
-                        sx={{
-                            color: activeTab === 'menu' ? 'primary.main' : 'text.secondary'
-                        }}
-                    >
-                        {t(`menu`)}
+                <TabItem direction="column" justifyContent="center" onClick={onHandleNav}>
+                    <MenuIcon sx={{ color: activeTab === 'menu' ? 'primary.main' : 'text.secondary' }} />
+                    <TabLabel sx={{ color: activeTab === 'menu' ? 'primary.main' : 'text.secondary' }}>
+                        {t('menu')}
                     </TabLabel>
                 </TabItem>
-                <TabItem
-                    direction="column"
-                    alignItems="center"
-                    justifyContent="center"
-                    onClick={() => {
-                        onToggleModal('EXPLORE');
-                    }}
-                >
-                    <ExploreIcon
-                        sx={{
-                            color: activeTab === 'explore' ? 'primary.main' : 'text.secondary'
-                        }}
-                    />
-                    <TabLabel
-                        sx={{
-                            color: activeTab === 'explore' ? 'primary.main' : 'text.secondary'
-                        }}
-                    >
-                        {t(`explore`)}
+                <TabItem direction="column" justifyContent="center" onClick={() => router.push('/')}>
+                    <ExploreIcon sx={{ color: activeTab === 'play_center' ? 'primary.main' : 'text.secondary' }} />
+                    <TabLabel sx={{ color: activeTab === 'play_center' ? 'primary.main' : 'text.secondary' }}>
+                        {t('play_center')}
                     </TabLabel>
                 </TabItem>
-                <TabItem
-                    direction="column"
-                    alignItems="center"
-                    justifyContent="center"
-                    onClick={() => {
-                        router.push('/');
-                    }}
-                >
-                    <ExploreIcon
-                        sx={{
-                            color: activeTab === 'casino' ? 'primary.main' : 'text.secondary'
-                        }}
-                    />
-                    <TabLabel
-                        sx={{
-                            color: activeTab === 'casino' ? 'primary.main' : 'text.secondary'
-                        }}
-                    >
-                        {t(`play_center`)}
+                <TabItem direction="column" justifyContent="center" onClick={() => router.push('/help-center')}>
+                    <HelpOutlineIcon sx={{ color: activeTab === 'helpCenter' ? 'primary.main' : 'text.secondary' }} />
+                    <TabLabel sx={{ color: activeTab === 'helpCenter' ? 'primary.main' : 'text.secondary' }}>
+                        {t('helpCenter')}
                     </TabLabel>
                 </TabItem>
-                <TabItem
-                    direction="column"
-                    alignItems="center"
-                    justifyContent="center"
-                    onClick={() => {
-                        router.push('/settings/preferences');
-                    }}
-                >
-                    <SettingsIcon
-                        sx={{
-                            color: activeTab === 'global_settings' ? 'primary.main' : 'text.secondary'
-                        }}
-                    />
-                    <TabLabel
-                        sx={{
-                            color: activeTab === 'global_settings' ? 'primary.main' : 'text.secondary'
-                        }}
-                    >
+                <TabItem direction="column" justifyContent="center" onClick={() => router.push('/settings/preferences')}>
+                    <SettingsIcon sx={{ color: activeTab === 'global_settings' ? 'primary.main' : 'text.secondary' }} />
+                    <TabLabel sx={{ color: activeTab === 'global_settings' ? 'primary.main' : 'text.secondary' }}>
                         {t('global_settings')}
                     </TabLabel>
                 </TabItem>
