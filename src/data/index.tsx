@@ -70,176 +70,14 @@ export const tabs = [
 
 export const casinoMenus = [
     {
-        name: 'sports',
+        name: 'play_center',
         icon: {
             path: '/assets/icons/icons-5.webp',
-            active: '/assets/icons/icons-5.webp',
+            active: '/assets/icons/icons-6.webp',
             x: -226,
             y: -225
         },
-        path: '/sports'
-    },
-    {
-        name: 'Casino',
-        icon: {
-            path: '/assets/icons/icons-1.webp',
-            active: '/assets/icons/icons-1.webp',
-            x: -96,
-            y: 0
-        },
-        path: '/casino',
-        children: [
-            {
-                name: 'Hot Game',
-                icon: {
-                    path: '/assets/icons/icons-5.webp',
-                    active: '/assets/icons/icons-6.webp',
-                    x: -194,
-                    y: -32
-                },
-                path: '/gamelist/Hot Game'
-            },
-            {
-                name: 'Live Casino',
-                icon: {
-                    path: '/assets/icons/icons-5.webp',
-                    active: '/assets/icons/icons-6.webp',
-                    x: -160,
-                    y: -192
-                },
-                path: '/casino/LIVE_CASINO?type=Live Casino'
-            },
-            {
-                name: 'Slots',
-                icon: {
-                    path: '/assets/icons/icons-5.webp',
-                    active: '/assets/icons/icons-6.webp',
-                    x: -128,
-                    y: -224
-                },
-                path: '/casino/SLOT'
-            },
-            // {
-            //     name: 'lottery',
-            //     icon: {
-            //         path: '/assets/icons/icons-5.webp',
-            //         active: '/assets/icons/icons-6.webp',
-            //         x: -64,
-            //         y: -256
-            //     },
-            //     path: '/casino/LOTTERY'
-            // },
-            // {
-            //     name: 'Qipai',
-            //     icon: {
-            //         path: '/assets/icons/icons-5.webp',
-            //         active: '/assets/icons/icons-6.webp',
-            //         x: -96,
-            //         y: -162
-            //     },
-            //     path: '/casino/QIPAI'
-            // },
-            // {
-            //     name: 'P2P',
-            //     icon: {
-            //         path: '/assets/icons/icons-5.webp',
-            //         active: '/assets/icons/icons-6.webp',
-            //         x: -96,
-            //         y: -223
-            //     },
-            //     path: '/casino/P2P'
-            // },
-            {
-                name: 'Fishing',
-                icon: {
-                    path: '/assets/icons/icons-5.webp',
-                    active: '/assets/icons/icons-6.webp',
-                    x: -194,
-                    y: -32
-                },
-                path: '/casino/FISHING?type=Fishing'
-            },
-            // {
-            //     name: 'cock_fighting',
-            //     icon: {
-            //         path: '/assets/icons/icons-5.webp',
-            //         active: '/assets/icons/icons-6.webp',
-            //         x: -66,
-            //         y: -128
-            //     },
-            //     path: '/casino/COCK_FIGHTING'
-            // },
-            // {
-            //     name: 'bonus.title',
-            //     icon: {
-            //         path: '/assets/icons/icons-5.webp',
-            //         active: '/assets/icons/icons-6.webp',
-            //         x: -226,
-            //         y: 0
-            //     },
-            //     path: '/casino/BONUS'
-            // },
-            {
-                name: 'Poker',
-                icon: {
-                    path: '/assets/icons/icons-5.webp',
-                    active: '/assets/icons/icons-6.webp',
-                    x: -256,
-                    y: -64
-                },
-                path: '/casino/POKER?type=Poker'
-            },
-            {
-                name: 'others',
-                icon: {
-                    path: '/assets/icons/icons-5.webp',
-                    active: '/assets/icons/icons-6.webp',
-                    x: -160,
-                    y: -32
-                },
-                path: '/casino/OTHER?type=Others'
-            }
-            // {
-            //     name: 'live_casino_premium',
-            //     icon: {
-            //         path: '/assets/icons/icons-5.webp',
-            //         active: '/assets/icons/icons-6.webp',
-            //         x: -160,
-            //         y: -96
-            //     },
-            //     path: '/casino/LIVE_CASINO_PREMIUM'
-            // }
-        ]
-    },
-    {
-        name: 'vip_club',
-        icon: {
-            path: '/assets/icons/icons-5.webp',
-            active: '/assets/icons/icons-6.webp',
-            x: 0,
-            y: -256
-        },
-        path: '/vip'
-    },
-    {
-        name: 'bonus.title',
-        icon: {
-            path: '/assets/icons/icons-5.webp',
-            active: '/assets/icons/icons-6.webp',
-            x: -128,
-            y: -65
-        },
-        path: '/bonus'
-    },
-    {
-        name: 'dropMenu.affiliate',
-        icon: {
-            path: '/assets/icons/icons-5.webp',
-            active: '/assets/icons/icons-6.webp',
-            x: 0,
-            y: -32
-        },
-        path: '/affiliate/dashboard'
+        path: '/'
     },
     {
         name: 'helpCenter',
@@ -250,5 +88,25 @@ export const casinoMenus = [
             y: -160
         },
         path: '/help-center'
+    },
+    {
+        name: 'my_profile',
+        icon: {
+            path: '/assets/icons/icons-5.webp',
+            active: '/assets/icons/icons-6.webp',
+            x: 0,
+            y: -256
+        },
+        path: '/settings/account-info'
+    },
+    {
+        name: 'global_settings',
+        icon: {
+            path: '/assets/icons/icons-5.webp',
+            active: '/assets/icons/icons-6.webp',
+            x: -128,
+            y: -65
+        },
+        path: '/settings/preferences'
     }
 ];
