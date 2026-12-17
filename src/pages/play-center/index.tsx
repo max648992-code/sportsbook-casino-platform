@@ -78,7 +78,7 @@ const PlayCenter = () => {
     const [quizDone, setQuizDone] = useState(false);
     const [colorDone, setColorDone] = useState(false);
     const [memoryMatched, setMemoryMatched] = useState<number[]>([]);
-    const [memorySelected, setMemorySelected] = useState<number | null>(null);
+    const [memoryRevealed, setMemoryRevealed] = useState<number[]>([]);
     const [memoryDone, setMemoryDone] = useState(false);
 
     const checkAnswer = () => {
@@ -97,21 +97,30 @@ const PlayCenter = () => {
     };
 
     const revealMemoryCard = (index: number) => {
-        if (memoryDone || memoryMatched.includes(index) || memorySelected === index) return;
-        if (memorySelected === null) {
-            setMemorySelected(index);
+        if (memoryDone || memoryMatched.includes(index) || memoryRevealed.includes(index)) return;
+
+        // Keep a mismatched pair visible until the player chooses another card.
+        if (memoryRevealed.length === 2) {
+            setMemoryRevealed([index]);
             return;
         }
-        if (MEMORY_SYMBOLS[memorySelected] === MEMORY_SYMBOLS[index]) {
-            const nextMatched = [...memoryMatched, memorySelected, index];
+
+        if (memoryRevealed.length === 0) {
+            setMemoryRevealed([index]);
+            return;
+        }
+
+        const firstIndex = memoryRevealed[0];
+        if (MEMORY_SYMBOLS[firstIndex] === MEMORY_SYMBOLS[index]) {
+            const nextMatched = [...memoryMatched, firstIndex, index];
             setMemoryMatched(nextMatched);
-            setMemorySelected(null);
+            setMemoryRevealed([]);
             if (nextMatched.length === MEMORY_SYMBOLS.length) {
                 setMemoryDone(true);
                 setPoints((value) => value + 15);
             }
         } else {
-            setMemorySelected(index);
+            setMemoryRevealed([firstIndex, index]);
         }
     };
 
@@ -121,7 +130,7 @@ const PlayCenter = () => {
         setQuizDone(false);
         setColorDone(false);
         setMemoryMatched([]);
-        setMemorySelected(null);
+        setMemoryRevealed([]);
         setMemoryDone(false);
     };
 
@@ -195,7 +204,7 @@ const PlayCenter = () => {
                                     <Typography variant="caption" color="text.secondary">{t.memoryProgress}: {memoryMatched.length / 2}/3</Typography>
                                     <Grid container spacing={1}>
                                         {MEMORY_SYMBOLS.map((symbol, index) => {
-                                            const visible = memoryMatched.includes(index) || memorySelected === index;
+                                            const visible = memoryMatched.includes(index) || memoryRevealed.includes(index);
                                             return (
                                                 <Grid key={index} size={{ xs: 4 }}>
                                                     <Button fullWidth aria-label={visible ? symbol : t.cardHidden} variant={visible ? 'contained' : 'outlined'} onClick={() => revealMemoryCard(index)} disabled={memoryMatched.includes(index) || memoryDone} sx={{ minHeight: 64, fontSize: 25 }}>
