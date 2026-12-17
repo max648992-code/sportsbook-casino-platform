@@ -16,6 +16,7 @@ import CurrencyModal from '../modal/currency-modal';
 
 const languages: any = {
     en: 'English',
+    km: 'ភាសាខ្មែរ (Khmer)',
     ru: 'Russian'
 };
 
