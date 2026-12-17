@@ -32,7 +32,7 @@ axiosInstance.interceptors.request.use((config) => {
         );
     }
 
-    if (import.meta.env.PROD) {
+    if (import.meta.env.MODE === 'production') {
         try {
             const target = new URL(config.url || '', HOST_API_KEY);
             if (target.protocol !== 'https:') {
