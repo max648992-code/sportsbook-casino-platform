@@ -16,7 +16,7 @@ Deno.serve(async (req: Request) => {
   if (req.method !== "GET") return json({ error: "Method not allowed" }, 405);
 
   const authorization = req.headers.get("Authorization");
-  const token = authorization?.replace(/^Bearer\s+/i, "");
+  const token = authorization?.replace(/^Bearer\\s+/i, "");
   if (!token) return json({ error: "Authentication required" }, 401);
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
@@ -54,19 +54,13 @@ Deno.serve(async (req: Request) => {
       adminManagement: { enabled: false, reason: "No verified server-managed administrator roles are configured." },
       walletLedger: { enabled: false, reason: "No audited financial ledger or authorized payment backend is connected." },
       deposits: { enabled: false, reason: "No approved payment provider or signed webhook integration is configured." },
-      withdrawals: { enabled: false, reason: "No approved payout provider, identity checks, or dual-control review is configured." },
+      withdrawals: { enabled: false, reason: "No approved payout provider, identity checks, or dual-control review are configured." },
       sportsData: { enabled: false, reason: "No licensed sports data provider is connected." },
       wagering: { enabled: false, reason: "No licensed sportsbook, risk controls, or settlement service is connected." },
       casinoCatalog: { enabled: false, reason: "No authorized casino content provider is connected." },
       casinoLaunch: { enabled: false, reason: "No authorized provider launch and callback integration is configured." },
     },
     liveMoneyAndWagering: "disabled",
-    jurisdictionNotice: {
-      market: "Cambodia",
-      onlineGambling: "prohibited",
-      effectiveDate: "2026-09-30",
-      source: "https://akp.gov.kh/index.php/post/detail/382667",
-    },
     note: "This endpoint reports readiness only. It does not create balances, payments, bets, or provider sessions.",
   });
 });
