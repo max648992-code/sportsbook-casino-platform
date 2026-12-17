@@ -19,17 +19,20 @@ const COPY = {
         colorTitle: 'Color focus',
         colorIntro: 'Tap the highlighted color to earn 5 points.',
         target: 'Find this color:',
-        colors: ['Red', 'Blue', 'Green'],
+        blue: 'Blue',
         colorDone: 'Nice focus! You earned 5 points.',
-        playAgain: 'Play again',
         features: 'More ways to enjoy',
         memory: 'Memory challenge',
-        memoryText: 'A short memory game is coming soon.',
+        memoryText: 'Find all three matching pairs. Complete the board to earn 15 points.',
+        memoryDone: 'Great memory! You earned 15 points.',
+        memoryProgress: 'Matched pairs',
         leaderboard: 'Personal progress',
         leaderboardText: 'Your points in this visit are shown above.',
         safe: 'Free play only • No deposits • No withdrawals • No cash prizes',
-        home: 'Play',
-        help: 'Need help? Visit the Help Center from the menu.'
+        help: 'Need help? Visit the Help Center from the menu.',
+        reset: 'Restart this visit',
+        resetNote: 'This clears your current session points and challenge progress.',
+        cardHidden: 'Reveal card'
     },
     km: {
         eyebrow: 'NANGAI VIP • លេងកម្សាន្ត',
@@ -47,19 +50,24 @@ const COPY = {
         colorTitle: 'ការផ្តោតអារម្មណ៍លើពណ៌',
         colorIntro: 'ចុចលើពណ៌ដែលបានបង្ហាញ ដើម្បីទទួលបាន ៥ ពិន្ទុ។',
         target: 'ស្វែងរកពណ៌នេះ៖',
-        colors: ['ក្រហម', 'ខៀវ', 'បៃតង'],
+        blue: 'ខៀវ',
         colorDone: 'ល្អណាស់! អ្នកទទួលបាន ៥ ពិន្ទុ។',
-        playAgain: 'លេងម្ដងទៀត',
         features: 'វិធីកម្សាន្តបន្ថែម',
         memory: 'ការប្រកួតចងចាំ',
-        memoryText: 'ហ្គេមចងចាំខ្លីៗនឹងមានក្នុងពេលឆាប់ៗនេះ។',
+        memoryText: 'ស្វែងរករូបភាពដែលដូចគ្នាទាំង ៣ គូ។ បញ្ចប់ដើម្បីទទួលបាន ១៥ ពិន្ទុ។',
+        memoryDone: 'ចងចាំបានល្អណាស់! អ្នកទទួលបាន ១៥ ពិន្ទុ។',
+        memoryProgress: 'គូដែលបានរកឃើញ',
         leaderboard: 'វឌ្ឍនភាពផ្ទាល់ខ្លួន',
         leaderboardText: 'ពិន្ទុក្នុងការចូលមើលលើកនេះបង្ហាញខាងលើ។',
         safe: 'លេងឥតគិតថ្លៃ • គ្មានការដាក់ប្រាក់ • គ្មានការដកប្រាក់ • គ្មានរង្វាន់ជាសាច់ប្រាក់',
-        home: 'លេង',
-        help: 'ត្រូវការជំនួយ? សូមចូលទៅកាន់មជ្ឈមណ្ឌលជំនួយតាមម៉ឺនុយ។'
+        help: 'ត្រូវការជំនួយ? សូមចូលទៅកាន់មជ្ឈមណ្ឌលជំនួយតាមម៉ឺនុយ។',
+        reset: 'ចាប់ផ្តើមវគ្គនេះឡើងវិញ',
+        resetNote: 'វានឹងលុបពិន្ទុ និងវឌ្ឍនភាពក្នុងវគ្គបច្ចុប្បន្ន។',
+        cardHidden: 'បង្ហាញកាត'
     }
 };
+
+const MEMORY_SYMBOLS = ['🌟', '🌙', '🍀', '🌟', '🌙', '🍀'];
 
 const PlayCenter = () => {
     const { i18n } = useTranslation();
@@ -69,11 +77,13 @@ const PlayCenter = () => {
     const [answer, setAnswer] = useState<number | null>(null);
     const [quizDone, setQuizDone] = useState(false);
     const [colorDone, setColorDone] = useState(false);
-    const target = km ? 1 : 1;
+    const [memoryMatched, setMemoryMatched] = useState<number[]>([]);
+    const [memorySelected, setMemorySelected] = useState<number | null>(null);
+    const [memoryDone, setMemoryDone] = useState(false);
 
     const checkAnswer = () => {
         if (quizDone || answer === null) return;
-        if (answer === target) {
+        if (answer === 1) {
             setPoints((value) => value + 10);
             setQuizDone(true);
         }
@@ -84,6 +94,35 @@ const PlayCenter = () => {
             setPoints((value) => value + 5);
             setColorDone(true);
         }
+    };
+
+    const revealMemoryCard = (index: number) => {
+        if (memoryDone || memoryMatched.includes(index) || memorySelected === index) return;
+        if (memorySelected === null) {
+            setMemorySelected(index);
+            return;
+        }
+        if (MEMORY_SYMBOLS[memorySelected] === MEMORY_SYMBOLS[index]) {
+            const nextMatched = [...memoryMatched, memorySelected, index];
+            setMemoryMatched(nextMatched);
+            setMemorySelected(null);
+            if (nextMatched.length === MEMORY_SYMBOLS.length) {
+                setMemoryDone(true);
+                setPoints((value) => value + 15);
+            }
+        } else {
+            setMemorySelected(index);
+        }
+    };
+
+    const resetVisit = () => {
+        setPoints(0);
+        setAnswer(null);
+        setQuizDone(false);
+        setColorDone(false);
+        setMemoryMatched([]);
+        setMemorySelected(null);
+        setMemoryDone(false);
     };
 
     return (
@@ -121,7 +160,7 @@ const PlayCenter = () => {
                                             </Button>
                                         ))}
                                     </Stack>
-                                    {quizDone ? <Typography color="success.main" fontWeight={700}>{t.correct}</Typography> : answer !== null && answer !== target ? <Typography color="text.secondary">{t.wrong}</Typography> : null}
+                                    {quizDone ? <Typography color="success.main" fontWeight={700}>{t.correct}</Typography> : answer !== null && answer !== 1 ? <Typography color="text.secondary">{t.wrong}</Typography> : null}
                                     <Button variant="contained" onClick={checkAnswer} disabled={quizDone || answer === null}>{quizDone ? t.claimed : t.claim}</Button>
                                 </Stack>
                             </CardContent>
@@ -135,8 +174,8 @@ const PlayCenter = () => {
                                     <Typography variant="h5" fontWeight={800}>{t.colorTitle}</Typography>
                                     <Typography color="text.secondary">{t.colorIntro}</Typography>
                                     <Typography fontWeight={700}>{t.target}</Typography>
-                                    <Box sx={{ width: 1, height: 76, borderRadius: 2, bgcolor: '#1976d2' }} />
-                                    <Button variant="contained" color="primary" onClick={finishColor} disabled={colorDone}>{colorDone ? t.colorDone : t.colors[1]}</Button>
+                                    <Box role="img" aria-label={t.blue} sx={{ width: 1, height: 76, borderRadius: 2, bgcolor: '#1976d2' }} />
+                                    <Button variant="contained" color="primary" onClick={finishColor} disabled={colorDone}>{colorDone ? t.colorDone : t.blue}</Button>
                                     {colorDone && <Typography color="success.main" fontWeight={700}>{t.colorDone}</Typography>}
                                 </Stack>
                             </CardContent>
@@ -146,19 +185,38 @@ const PlayCenter = () => {
 
                 <Typography variant="h5" fontWeight={800}>{t.features}</Typography>
                 <Grid container spacing={2}>
-                    <Grid size={{ xs: 12, sm: 6 }}>
+                    <Grid size={{ xs: 12, md: 6 }}>
                         <Card sx={{ height: '100%', borderRadius: 3 }}>
-                            <CardContent>
-                                <Typography variant="h6" fontWeight={800}>{t.memory}</Typography>
-                                <Typography color="text.secondary">{t.memoryText}</Typography>
+                            <CardContent sx={{ p: 3 }}>
+                                <Stack spacing={2}>
+                                    <Chip label="15 POINTS" color="success" sx={{ alignSelf: 'flex-start', fontWeight: 800 }} />
+                                    <Typography variant="h6" fontWeight={800}>{t.memory}</Typography>
+                                    <Typography color="text.secondary">{t.memoryText}</Typography>
+                                    <Typography variant="caption" color="text.secondary">{t.memoryProgress}: {memoryMatched.length / 2}/3</Typography>
+                                    <Grid container spacing={1}>
+                                        {MEMORY_SYMBOLS.map((symbol, index) => {
+                                            const visible = memoryMatched.includes(index) || memorySelected === index;
+                                            return (
+                                                <Grid key={index} size={{ xs: 4 }}>
+                                                    <Button fullWidth aria-label={visible ? symbol : t.cardHidden} variant={visible ? 'contained' : 'outlined'} onClick={() => revealMemoryCard(index)} disabled={memoryMatched.includes(index) || memoryDone} sx={{ minHeight: 64, fontSize: 25 }}>
+                                                        {visible ? symbol : '?'}
+                                                    </Button>
+                                                </Grid>
+                                            );
+                                        })}
+                                    </Grid>
+                                    {memoryDone && <Typography color="success.main" fontWeight={700}>{t.memoryDone}</Typography>}
+                                </Stack>
                             </CardContent>
                         </Card>
                     </Grid>
-                    <Grid size={{ xs: 12, sm: 6 }}>
+                    <Grid size={{ xs: 12, md: 6 }}>
                         <Card sx={{ height: '100%', borderRadius: 3 }}>
                             <CardContent>
                                 <Typography variant="h6" fontWeight={800}>{t.leaderboard}</Typography>
                                 <Typography color="text.secondary">{t.leaderboardText}</Typography>
+                                <Typography variant="h3" fontWeight={900} sx={{ mt: 2 }}>{points}</Typography>
+                                <Typography variant="caption" color="text.secondary">{t.points}</Typography>
                             </CardContent>
                         </Card>
                     </Grid>
@@ -166,6 +224,10 @@ const PlayCenter = () => {
                 <Box sx={{ p: 2, borderRadius: 2, bgcolor: 'action.hover' }}>
                     <Typography variant="body2" fontWeight={700}>{t.safe}</Typography>
                     <Typography variant="caption" color="text.secondary">{t.help}</Typography>
+                    <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} alignItems={{ sm: 'center' }} sx={{ mt: 2 }}>
+                        <Button variant="outlined" color="inherit" onClick={resetVisit}>{t.reset}</Button>
+                        <Typography variant="caption" color="text.secondary">{t.resetNote}</Typography>
+                    </Stack>
                 </Box>
             </Stack>
         </Container>
