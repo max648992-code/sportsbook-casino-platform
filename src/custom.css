@@ -99,3 +99,11 @@
 .slick-slide>div {
     margin: 0 10px;
 }
+/* Khmer language font fallbacks */
+html[lang='km'],
+html[lang='km'] body,
+html[lang='km'] button,
+html[lang='km'] input,
+html[lang='km'] textarea {
+    font-family: 'Noto Sans Khmer', 'Khmer OS System', 'Leelawadee UI', sans-serif;
+}
