@@ -1,5 +1,5 @@
 // @mui
-import { Box, Button, Stack, Typography, useTheme, IconButton, Badge } from '@mui/material';
+import { Box, Button, Stack, useTheme, IconButton, Badge } from '@mui/material';
 // hook
 import { useRouter } from 'routes/hook';
 import { useAuth } from 'hooks/use-auth-context';
@@ -7,7 +7,7 @@ import { useResponsive } from 'hooks/use-responsive';
 // locales
 import { useTranslate } from 'locales';
 // icons
-import { SearchIcon, WorldIcon } from 'icons';
+import { WorldIcon } from 'icons';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 // components
 import ColorButton from 'components/ColorButton';
