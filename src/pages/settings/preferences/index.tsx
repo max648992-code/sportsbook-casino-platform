@@ -43,7 +43,7 @@ const PreferenceSection = styled(Paper)(({ theme }) => ({
     padding: theme.spacing(1.5),
     marginBottom: theme.spacing(1.5),
     backgroundColor: theme.palette.background.layer4,
-    borderRadius: theme.shape.borderRadius * 2,
+    borderRadius: Number(theme.shape.borderRadius) * 2,
     [theme.breakpoints.up('sm')]: {
         padding: theme.spacing(2, 3),
         marginBottom: theme.spacing(2)
