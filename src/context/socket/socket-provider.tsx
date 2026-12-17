@@ -68,7 +68,7 @@ const SocketProvider = ({ children }: SocketProviderProps) => {
             return;
         }
         const socketInstance = connect(accessToken);
-        return () => socketInstance.disconnect();
+        return () => { socketInstance.disconnect(); };
         // eslint-disable-next-line
     }, [isLogined, accessToken]);
 
