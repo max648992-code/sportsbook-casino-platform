@@ -137,13 +137,13 @@ Do not simulate real balances, fabricate successful deposits/withdrawals, or acc
 
 ### Deployment checklist
 
-- Configure the environment variables in the hosting provider; do not commit `.env`.
-- Confirm Supabase Auth phone provider and confirmation settings.
-- Add application tables only with reviewed migrations and Row Level Security policies tailored to each table.
-- Deploy the trusted platform API and set `VITE_HOST_API` to its public HTTPS base URL.
-- Configure allowed origins, authentication/JWT verification, rate limits, monitoring, backups, and provider webhook signature verification.
-- Complete end-to-end tests for registration, sign-in, session expiry, language switching, and all backend workflows in a non-production environment.
-- Review dependency audit findings and update the lockfile before production deployment.
+- Configure Supabase URL and publishable key in the hosting provider; do not commit `.env`.
+- Test phone/password registration and sign-in using non-customer test accounts.
+- Keep the platform API, socket, payments, wallet, sports betting, and casino launch integrations disabled.
+- Do not configure payment or gaming provider credentials for use in Cambodia.
+- For a lawful non-gambling deployment, configure HTTPS, strict allowed origins, monitoring, backups, and rate limits.
+- Review dependency audit findings and update the lockfile before any public deployment.
+- Have Cambodia-qualified counsel review the intended product and operating model before publishing any gambling-related service.
 
-**Status:** Player profiles are implemented with RLS. The authenticated `platform-status` Edge Function is deployed with JWT verification enabled. The frontend now fails closed when the platform API is missing and blocks casino, sports betting, deposits, withdrawals, and money-related API calls by default. This repository is not a live-money service and must not be enabled for online wagering in Cambodia. The Royal Government of Cambodia announced that all online gambling and betting, inside or outside casino premises, are strictly prohibited from 30 September 2026; see the official [Agence Kampuchea Presse announcement](https://akp.gov.kh/index.php/post/detail/382667). Keep live wagering and payment integrations disabled. Any non-gambling use or operation in another jurisdiction requires separate legal review.
+**Status:** Player profiles are implemented with RLS. The authenticated `platform-status` Edge Function is deployed with JWT verification enabled. The frontend fails closed when the platform API is missing and blocks casino, sports betting, deposits, withdrawals, and money-related API calls by default. This repository is not a live-money service and must not be enabled for online wagering in Cambodia. The Royal Government of Cambodia announced that all online gambling and betting, inside or outside casino premises, are strictly prohibited from 30 September 2026; see the official [Agence Kampuchea Presse announcement](https://akp.gov.kh/index.php/post/detail/382667). Keep live wagering and payment integrations disabled. Any non-gambling use or operation in another jurisdiction requires separate legal review.
 
