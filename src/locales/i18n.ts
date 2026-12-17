@@ -8,6 +8,7 @@ import { localStorageGetItem } from 'utils/storage-available';
 
 import { defaultLang } from './config-lang';
 import translationEn from './langs/en.json';
+import translationKm from './langs/km.json';
 import translationFr from './langs/fr.json';
 import translationVi from './langs/vi.json';
 import translationCn from './langs/cn.json';
@@ -23,6 +24,7 @@ i18n.use(LanguageDetector)
     .init({
         resources: {
             en: { translations: translationEn },
+            km: { translations: translationKm },
             fr: { translations: translationFr },
             vi: { translations: translationVi },
             cn: { translations: translationCn },
@@ -38,5 +40,12 @@ i18n.use(LanguageDetector)
             escapeValue: false
         }
     });
+
+i18n.on('languageChanged', (language) => {
+    if (typeof document !== 'undefined') {
+        document.documentElement.lang = language;
+        document.documentElement.dir = 'ltr';
+    }
+});
 
 export default i18n;
