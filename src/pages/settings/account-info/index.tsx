@@ -1,14 +1,9 @@
 import { useState } from 'react';
-import GoogleIcon from '@mui/icons-material/Google';
-import SportsEsportsIcon from '@mui/icons-material/SportsEsports';
-import TelegramIcon from '@mui/icons-material/Telegram';
-import TwitterIcon from '@mui/icons-material/Twitter';
-import { Avatar, Box, Button, Divider, Paper, Stack, styled, TextField, Typography } from '@mui/material';
+import { Avatar, Box, Paper, Stack, styled, Typography } from '@mui/material';
 import ColorButton from 'components/ColorButton';
 import ProfileModal from 'pages/profile';
 import { ASSETS } from 'utils/axios';
 import { useAuth } from 'hooks/use-auth-context';
-import SettingModal from '../modal/verification';
 import { useTranslate } from 'locales';
 
 const StyledPaper = styled(Paper)(({ theme }) => ({
@@ -32,7 +27,6 @@ const AccountInfoPage = () => {
     const { t } = useTranslate();
     const { user } = useAuth();
     const [openProfile, setOpenProfile] = useState<string | null>(null);
-    const [openSetting, setOpenSetting] = useState<string | null>(null);
 
     return (
         <Box sx={{ mx: 'auto' }}>
@@ -70,73 +64,16 @@ const AccountInfoPage = () => {
                 <Stack spacing={1.5} sx={{ mt: 1.5 }}>
                     <Box>
                         <Typography variant="body2" fontWeight="bold" color="text.secondary">
-                            {t('e-mail_verification')}
-                        </Typography>
-                        {user.email ? (
-                            <Stack
-                                direction={{ xs: 'column', sm: 'row' }}
-                                alignItems={{ sm: 'center' }}
-                                spacing={2}
-                                sx={{ mt: 0.5 }}
-                            >
-                                <TextField
-                                    size="small"
-                                    fullWidth
-                                    value={user.email}
-                                    InputProps={{
-                                        readOnly: true
-                                    }}
-                                />
-                                <ColorButton
-                                    disabled={user.emailVerified}
-                                    sx={{ width: { xs: 1, sm: 'auto' } }}
-                                    onClick={() => setOpenSetting('email-verification')}
-                                >
-                                    {t('verify')}
-                                </ColorButton>
-                            </Stack>
-                        ) : (
-                            <Stack
-                                direction={{ xs: 'column', sm: 'row' }}
-                                alignItems={{ sm: 'center' }}
-                                spacing={2}
-                                sx={{ mt: 0.5 }}
-                            >
-                                <Typography variant="body2" fontWeight="bold" color="text.secondary" sx={{ flex: 1 }}>
-                                    {t('verify_your_email_address_is_valid_and_accessible_by_you.')}
-                                </Typography>
-                                <ColorButton
-                                    sx={{ width: { xs: 1, sm: 'auto' } }}
-                                    onClick={() => setOpenSetting('email-verification')}
-                                >
-                                    {t('add')}
-                                </ColorButton>
-                            </Stack>
-                        )}
-                    </Box>
-                    <Box>
-                        <Typography variant="body2" fontWeight="bold" color="text.secondary">
                             {t('phone_number')}
                         </Typography>
-                        <Stack
-                            direction={{ xs: 'column', sm: 'row' }}
-                            alignItems={{ sm: 'center' }}
-                            spacing={2}
-                            sx={{ mt: 0.5 }}
-                        >
-                            <Typography variant="body2" fontWeight="bold" color="text.secondary" sx={{ flex: 1 }}>
-                                {t('verify_your_phone_number_and_you_can_use_the_phone_as_your_second_login_method')}
-                            </Typography>
-                            <ColorButton
-                                sx={{ width: { xs: 1, sm: 'auto' } }}
-                                onClick={() => setOpenSetting('phone-verification')}
-                            >
-                                {t('add')}
-                            </ColorButton>
-                        </Stack>
+                        <Typography variant="body1" sx={{ mt: 0.5 }}>
+                            {user?.phone || 'Not available'}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                            This Cambodia phone number is your sign-in ID. Phone changes and email login are not enabled.
+                        </Typography>
                     </Box>
-                </Stack>
-            </StyledPaper>
+                </Stack>           </StyledPaper>
 
             {/* <StyledPaper>
                 <SectionHeader>
@@ -250,7 +187,6 @@ const AccountInfoPage = () => {
             </StyledPaper> */}
 
             <ProfileModal open={openProfile} setOpen={setOpenProfile} />
-            <SettingModal open={openSetting} setOpen={setOpenSetting} />
         </Box>
     );
 };
