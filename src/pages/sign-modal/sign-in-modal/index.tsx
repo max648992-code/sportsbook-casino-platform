@@ -28,7 +28,7 @@ const SignInModal = () => {
     const [showPassword, setShowPassword] = useState(false);
 
     const LoginSchema = Yup.object().shape({
-        phone: Yup.string().required('Cambodia phone number is required'),
+        phone: Yup.string().required('${t('phone_required')}'),
         password: Yup.string().required(t('auth.passwordRequired'))
     });
 
@@ -75,7 +75,7 @@ const SignInModal = () => {
                         <RHFTextField
                             size="small"
                             name="phone"
-                            placeholder="Cambodia phone number (+855)"
+                            placeholder={t('phone_signin_label')}
                             type="tel"
                             inputProps={{ inputMode: 'tel', autoComplete: 'tel' }}
                         />
@@ -122,7 +122,7 @@ const SignInModal = () => {
                             {t('auth.signIn')}
                         </ColorButton>
                         <Typography sx={{ color: 'text.primary', fontSize: 14, fontWeight: 600 }}>
-                            {t('auth.newToBethrob')}{' '}
+                            {t('new_to_nangai')}{' '}
                             <Typography
                                 component="span"
                                 variant="inherit"
