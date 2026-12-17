@@ -3,6 +3,7 @@ import { Box, Button, Stack, useTheme, IconButton, Badge } from '@mui/material';
 // hook
 import { useRouter } from 'routes/hook';
 import { useAuth } from 'hooks/use-auth-context';
+import { useResponsive } from 'hooks/use-responsive';
 // locales
 import { useTranslate } from 'locales';
 // icons
@@ -26,6 +27,7 @@ const Header = ({
     const router = useRouter();
     const { t } = useTranslate();
     const { isLogined } = useAuth();
+    const isMobile = useResponsive('down', 'sm');
     const { onToggleModal } = useSettingsContext();
     const notification = useSelector((state: any) => state.notification);
 
