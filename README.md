@@ -1,6 +1,6 @@
-# Sportsbook & Casino Platform
+# NANGAI VIP — Free Play Platform
 
-A full-stack software engineering project focused on the architecture and development of modern interactive entertainment applications.
+A bilingual English and Khmer entertainment website with free knowledge, focus, and memory challenges.
 
 ## NANGAI VIP
 
