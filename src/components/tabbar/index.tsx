@@ -1,4 +1,5 @@
-import { memo, useMemo } from 'react';
+import { memo } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useRouter } from 'routes/hook';
 import { useTranslate } from 'locales';
 import Box from '@mui/material/Box';
@@ -49,13 +50,12 @@ const tabs = [
 const Tabbar = ({ navStatus, onHandleNav }: { navStatus: boolean; onHandleNav: VoidFunction }) => {
     const { t } = useTranslate();
     const router = useRouter();
-
-    const activeTab = useMemo(() => {
-        if (navStatus) return 'menu';
-        const pathname = window.location.pathname;
-        if (pathname === '/') return 'play_center';
-        return tabs.find((tab) => tab.path && tab.path !== '/' && pathname.startsWith(tab.path))?.label || '';
-    }, [navStatus]);
+    const { pathname } = useLocation();
+    const activeTab = navStatus
+        ? 'menu'
+        : pathname === '/'
+          ? 'play_center'
+          : tabs.find((tab) => tab.path && tab.path !== '/' && pathname.startsWith(tab.path))?.label || '';
 
     return (
         <StyledBottomNavigation>
