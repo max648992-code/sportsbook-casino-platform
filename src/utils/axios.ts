@@ -11,7 +11,21 @@ const axiosInstance = axios.create({
     timeout: 15000
 });
 
+const restrictedPlatformPaths = [
+    /^\\/api\\/(?:casino|sport)(?:\\/|$)/i,
+    /^\\/api\\/(?:withdraw|deposit|nowpay|ag-pay|gs-pay)(?:\\/|$)/i,
+    /^\\/api\\/player\\/(?:balance|deposit|withdraw|transaction|my-games|statistics)(?:\\/|$)/i,
+    /^\\/api\\/player\\/bonus(?:\\/|$)/i
+];
+
 axiosInstance.interceptors.request.use((config) => {
+    const requestPath = (config.url || '').split('?')[0];
+    if (restrictedPlatformPaths.some((pattern) => pattern.test(requestPath))) {
+        return Promise.reject(
+            new Error('This gaming or money-movement service is disabled. Do not enable online wagering or customer-fund transactions without written legal clearance and authorized providers for the operating jurisdiction.')
+        );
+    }
+
     if (!apiConfigured) {
         return Promise.reject(
             new Error('Platform services are not connected. Configure VITE_LOCAL_HOST_API or VITE_HOST_API with your trusted backend HTTPS URL.')
