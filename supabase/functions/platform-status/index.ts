@@ -61,6 +61,12 @@ Deno.serve(async (req: Request) => {
       casinoLaunch: { enabled: false, reason: "No authorized provider launch and callback integration is configured." },
     },
     liveMoneyAndWagering: "disabled",
+    jurisdictionNotice: {
+      market: "Cambodia",
+      onlineGambling: "prohibited",
+      effectiveDate: "2026-09-30",
+      source: "https://akp.gov.kh/index.php/post/detail/382667",
+    },
     note: "This endpoint reports readiness only. It does not create balances, payments, bets, or provider sessions.",
   });
 });
