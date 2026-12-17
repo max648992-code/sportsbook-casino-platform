@@ -125,7 +125,6 @@ The configured sign-in method is Cambodia phone number + password (normalized to
 
 The Supabase project connected during development currently has no application tables in the `public` schema. Supabase Auth alone does not implement the separate platform API expected by the existing sportsbook/casino UI. The following still require a documented and authorized backend/provider integration before they can work:
 
-- Player profiles and account preferences
 - Wallet balances and transaction ledger
 - Deposits, withdrawals, and payment-provider callbacks
 - Sports fixtures, odds, bet placement, settlement, and history
@@ -144,5 +143,5 @@ Do not simulate real balances, fabricate successful deposits/withdrawals, or acc
 - Complete end-to-end tests for registration, sign-in, session expiry, language switching, and all backend workflows in a non-production environment.
 - Review dependency audit findings and update the lockfile before production deployment.
 
-**Status:** The frontend build passed before the Khmer changes. The latest Khmer-related GitHub Actions build is being checked. This repository is not yet a complete or production-ready real-money sportsbook/casino service; do not deploy it for live wagering or customer funds until the integrations and safeguards above are complete.
+**Status:** Player profiles are implemented with RLS. The authenticated `platform-status` Edge Function is deployed with JWT verification enabled. The frontend now fails closed when the platform API is missing and blocks casino, sports betting, deposits, withdrawals, and money-related API calls by default. This repository is not a live-money service and must not be enabled for online wagering in Cambodia. The Royal Government of Cambodia announced that all online gambling and betting, inside or outside casino premises, are strictly prohibited from 30 September 2026; see the official [Agence Kampuchea Presse announcement](https://akp.gov.kh/index.php/post/detail/382667). Keep live wagering and payment integrations disabled. Any non-gambling use or operation in another jurisdiction requires separate legal review.
 
