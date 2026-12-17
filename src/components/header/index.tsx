@@ -3,7 +3,6 @@ import { Box, Button, Stack, useTheme, IconButton, Badge } from '@mui/material';
 // hook
 import { useRouter } from 'routes/hook';
 import { useAuth } from 'hooks/use-auth-context';
-import { useResponsive } from 'hooks/use-responsive';
 // locales
 import { useTranslate } from 'locales';
 // icons
@@ -14,8 +13,6 @@ import ColorButton from 'components/ColorButton';
 import { useSettingsContext } from 'components/settings';
 // store
 import { useSelector } from 'store/store';
-// utils
-//
 import AccountPopover from './account-popover';
 
 const Header = ({
@@ -28,8 +25,7 @@ const Header = ({
     const theme = useTheme();
     const router = useRouter();
     const { t } = useTranslate();
-    const { isLogined, user } = useAuth();
-    const isMobile = useResponsive('down', 'sm');
+    const { isLogined } = useAuth();
     const { onToggleModal } = useSettingsContext();
     const notification = useSelector((state: any) => state.notification);
 
