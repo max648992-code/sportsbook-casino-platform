@@ -102,3 +102,47 @@ Third-party services and game integrations require appropriate authorization.
 🚧 Under Development
 
 Features and architecture may evolve as development progresses.
+
+## NANGAI VIP configuration and current integration status
+
+The frontend branding is **NANGAI VIP**. English is the default interface language; Khmer is available from the language selector. The Khmer resource currently translates the common navigation, account, wallet labels, and basic game/authentication labels. Some less frequently used screens and provider-supplied content may still fall back to English.
+
+### Local development
+
+1. Copy `.env.example` to `.env`.
+2. Set `VITE_SUPABASE_URL` to your Supabase project URL.
+3. Set `VITE_SUPABASE_ANON_KEY` to the project's publishable key (a legacy anon key is also supported).
+4. Set `VITE_HOST_API` only when you have a trusted, deployed platform API that implements the endpoints used by this frontend.
+5. Install dependencies with `npm install --legacy-peer-deps`, then run `npm run dev`. Use `npm run build` to run the TypeScript check and production build.
+
+Never put a Supabase `service_role` key, database password, provider secret, or signing key in a `VITE_*` variable. Vite exposes these variables to every browser visitor.
+
+### Phone authentication
+
+The configured sign-in method is Cambodia phone number + password (normalized to E.164 with the `+855` country code). To allow sign-up without SMS, phone confirmations must be disabled in Supabase Auth. This means a phone number is **not verified as belonging to the person registering**. Do not use this mode for high-risk accounts, withdrawals, or identity checks. Password recovery is not self-service without a verified recovery channel; the current UI directs users to administrator support.
+
+### Services that are not included in this frontend repository
+
+The Supabase project connected during development currently has no application tables in the `public` schema. Supabase Auth alone does not implement the separate platform API expected by the existing sportsbook/casino UI. The following still require a documented and authorized backend/provider integration before they can work:
+
+- Player profiles and account preferences
+- Wallet balances and transaction ledger
+- Deposits, withdrawals, and payment-provider callbacks
+- Sports fixtures, odds, bet placement, settlement, and history
+- Casino provider catalog, launch sessions, and game callbacks
+- Admin roles, audit logs, fraud controls, and support operations
+
+Do not simulate real balances, fabricate successful deposits/withdrawals, or accept bets in the browser. Monetary operations must be authorized and recorded server-side with idempotency, audit trails, reconciliation, and appropriate access controls. Real-money gaming must not be enabled until licensing, age/identity controls, geolocation, responsible-gaming safeguards, and payment/provider permissions have been reviewed for every operating jurisdiction.
+
+### Deployment checklist
+
+- Configure the environment variables in the hosting provider; do not commit `.env`.
+- Confirm Supabase Auth phone provider and confirmation settings.
+- Add application tables only with reviewed migrations and Row Level Security policies tailored to each table.
+- Deploy the trusted platform API and set `VITE_HOST_API` to its public HTTPS base URL.
+- Configure allowed origins, authentication/JWT verification, rate limits, monitoring, backups, and provider webhook signature verification.
+- Complete end-to-end tests for registration, sign-in, session expiry, language switching, and all backend workflows in a non-production environment.
+- Review dependency audit findings and update the lockfile before production deployment.
+
+**Status:** The frontend build passed before the Khmer changes. The latest Khmer-related GitHub Actions build is being checked. This repository is not yet a complete or production-ready real-money sportsbook/casino service; do not deploy it for live wagering or customer funds until the integrations and safeguards above are complete.
+
