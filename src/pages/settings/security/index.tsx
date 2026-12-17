@@ -1,8 +1,5 @@
-import EmailIcon from '@mui/icons-material/Email';
 import LaptopIcon from '@mui/icons-material/Laptop';
 import LockIcon from '@mui/icons-material/Lock';
-import PhoneIcon from '@mui/icons-material/Phone';
-import WarningIcon from '@mui/icons-material/Warning';
 import {
     Box,
     Button,
@@ -56,7 +53,7 @@ const SecurityPage = () => {
                     <Typography fontWeight="bold" sx={{ fontSize: 16 }}>
                         {t('security_setup')}
                     </Typography>
-                    <Chip label="Weak" color="error" size="small" sx={{ ml: 'auto' }} />
+                    <Chip label="Password controls" color="info" size="small" sx={{ ml: 'auto' }} />
                 </Box>
 
                 <Grid container spacing={1.5}>
