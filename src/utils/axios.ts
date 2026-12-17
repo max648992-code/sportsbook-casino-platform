@@ -11,16 +11,26 @@ const axiosInstance = axios.create({
     timeout: 15000
 });
 
-const restrictedPlatformPaths = [
-    /^\\/api\\/(?:casino|sport)(?:\\/|$)/i,
-    /^\\/api\\/(?:withdraw|deposit|nowpay|ag-pay|gs-pay)(?:\\/|$)/i,
-    /^\\/api\\/player\\/(?:balance|deposit|withdraw|transaction|my-games|statistics)(?:\\/|$)/i,
-    /^\\/api\\/player\\/bonus(?:\\/|$)/i
+const restrictedPlatformPrefixes = [
+    '/api/casino',
+    '/api/sport',
+    '/api/withdraw',
+    '/api/deposit',
+    '/api/nowpay',
+    '/api/ag-pay',
+    '/api/gs-pay',
+    '/api/player/balance',
+    '/api/player/deposit',
+    '/api/player/withdraw',
+    '/api/player/transaction',
+    '/api/player/my-games',
+    '/api/player/statistics',
+    '/api/player/bonus'
 ];
 
 axiosInstance.interceptors.request.use((config) => {
     const requestPath = (config.url || '').split('?')[0];
-    if (restrictedPlatformPaths.some((pattern) => pattern.test(requestPath))) {
+    if (restrictedPlatformPrefixes.some((prefix) => requestPath === prefix || requestPath.startsWith(`${prefix}/`))) {
         return Promise.reject(
             new Error('This gaming or money-movement service is disabled. Do not enable online wagering or customer-fund transactions without written legal clearance and authorized providers for the operating jurisdiction.')
         );
