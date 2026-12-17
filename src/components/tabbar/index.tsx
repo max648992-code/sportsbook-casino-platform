@@ -8,7 +8,8 @@ import Stack from '@mui/material/Stack';
 import { styled } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 // icons
-import { CasinoIcon, ExploreIcon, MenuIcon, SportsIcon } from 'icons';
+import { ExploreIcon, MenuIcon } from 'icons';
+import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
 // components
 import { useSettingsContext } from 'components/settings';
 
@@ -55,12 +56,12 @@ const tabs = [
         label: 'explore'
     },
     {
-        label: 'casino',
-        path: paths.casino.root
+        label: 'play_center',
+        path: '/'
     },
     {
-        label: 'sports',
-        path: paths.sports.root
+        label: 'helpCenter',
+        path: '/help-center'
     }
 ];
 
@@ -127,10 +128,10 @@ const Tabbar = ({ navStatus, onHandleNav }: { navStatus: boolean; onHandleNav: V
                     alignItems="center"
                     justifyContent="center"
                     onClick={() => {
-                        router.push(paths.casino.root);
+                        router.push('/');
                     }}
                 >
-                    <CasinoIcon
+                    <ExploreIcon
                         sx={{
                             color: activeTab === 'casino' ? 'primary.main' : 'text.secondary'
                         }}
@@ -140,7 +141,7 @@ const Tabbar = ({ navStatus, onHandleNav }: { navStatus: boolean; onHandleNav: V
                             color: activeTab === 'casino' ? 'primary.main' : 'text.secondary'
                         }}
                     >
-                        {t(`casino`)}
+                        {t(`play_center`)}
                     </TabLabel>
                 </TabItem>
                 <TabItem
@@ -148,10 +149,10 @@ const Tabbar = ({ navStatus, onHandleNav }: { navStatus: boolean; onHandleNav: V
                     alignItems="center"
                     justifyContent="center"
                     onClick={() => {
-                        router.push(paths.sports.root);
+                        router.push('/help-center');
                     }}
                 >
-                    <SportsIcon
+                    <HelpOutlineIcon
                         sx={{
                             color: activeTab === 'sports' ? 'primary.main' : 'text.secondary'
                         }}
@@ -161,7 +162,7 @@ const Tabbar = ({ navStatus, onHandleNav }: { navStatus: boolean; onHandleNav: V
                             color: activeTab === 'sports' ? 'primary.main' : 'text.secondary'
                         }}
                     >
-                        {t(`sports`)}
+                        {t(`helpCenter`)}
                     </TabLabel>
                 </TabItem>
             </Stack>
