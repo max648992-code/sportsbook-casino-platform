@@ -20,6 +20,9 @@ Never put a Supabase `service_role` key, database password, provider secret, or 
 
 The configured sign-in method is Cambodia phone number + password (normalized to E.164 with the `+855` country code). To allow sign-up without SMS, phone confirmations must be disabled in Supabase Auth. This means a phone number is **not verified as belonging to the person registering**. Password recovery is not self-service without a verified recovery channel; the current UI directs users to administrator support.
 
+Supabase notes that phone numbers can be recycled. With confirmation disabled, the site cannot prove that a new registrant owns the number. Treat this as a limited account setup until a secure recovery method and stronger account protection are added; do not use it for sensitive accounts.
+
+
 ## Current integration status
 
 The connected Supabase project includes a player `public.profiles` table protected by Row Level Security. Supabase Auth and profiles do not implement the separate platform API expected by the legacy application. An authenticated `platform-status` Edge Function reports integration readiness.
