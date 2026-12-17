@@ -32,8 +32,8 @@ const SignUpModal = () => {
     const [showPassword, setShowPassword] = useState(false);
 
     const RegisterSchema = Yup.object().shape({
-        phone: Yup.string().required('${t('phone_required')}'),
-        password: Yup.string().required(t('auth.passwordRequired')).min(8, '${t('signup_min_password')}'),
+        phone: Yup.string().required(t('phone_required')),
+        password: Yup.string().required(t('auth.passwordRequired')).min(8, t('signup_min_password')),
         agreeTerms: Yup.boolean().oneOf([true], t('auth.aggrementRequired')).required(t('auth.aggrementRequired'))
     });
 
@@ -63,7 +63,7 @@ const SignUpModal = () => {
                 inviteCode
             });
             localStorage.removeItem('betthrob-r');
-            enqueueSnackbar('${t('account_created')}', { variant: 'success' });
+            enqueueSnackbar(t('account_created'), { variant: 'success' });
             onToggleModal('');
         } catch (error: any) {
             enqueueSnackbar(
