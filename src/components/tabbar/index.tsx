@@ -1,4 +1,3 @@
-import { paths } from 'routes/paths';
 import { memo, useMemo } from 'react';
 import { useRouter } from 'routes/hook';
 import { useTranslate } from 'locales';
@@ -10,8 +9,8 @@ import Typography from '@mui/material/Typography';
 // icons
 import { ExploreIcon, MenuIcon } from 'icons';
 import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
+import SettingsIcon from '@mui/icons-material/Settings';
 // components
-import { useSettingsContext } from 'components/settings';
 
 // ----------------------------------------------------------------------
 
@@ -49,26 +48,15 @@ const TabItem = styled(Stack)(({ theme }) => ({
 }));
 
 const tabs = [
-    {
-        label: 'menu'
-    },
-    {
-        label: 'explore'
-    },
-    {
-        label: 'play_center',
-        path: '/'
-    },
-    {
-        label: 'helpCenter',
-        path: '/help-center'
-    }
+    { label: 'menu' },
+    { label: 'play_center', path: '/' },
+    { label: 'helpCenter', path: '/help-center' },
+    { label: 'global_settings', path: '/settings/preferences' }
 ];
 
 const Tabbar = ({ navStatus, onHandleNav }: { navStatus: boolean; onHandleNav: VoidFunction }) => {
     const { t } = useTranslate();
     const router = useRouter();
-    const { onToggleModal } = useSettingsContext();
 
     const activeTab = useMemo(() => {
         if (navStatus) {
@@ -149,20 +137,20 @@ const Tabbar = ({ navStatus, onHandleNav }: { navStatus: boolean; onHandleNav: V
                     alignItems="center"
                     justifyContent="center"
                     onClick={() => {
-                        router.push('/help-center');
+                        router.push('/settings/preferences');
                     }}
                 >
-                    <HelpOutlineIcon
+                    <SettingsIcon
                         sx={{
-                            color: activeTab === 'sports' ? 'primary.main' : 'text.secondary'
+                            color: activeTab === 'global_settings' ? 'primary.main' : 'text.secondary'
                         }}
                     />
                     <TabLabel
                         sx={{
-                            color: activeTab === 'sports' ? 'primary.main' : 'text.secondary'
+                            color: activeTab === 'global_settings' ? 'primary.main' : 'text.secondary'
                         }}
                     >
-                        {t(`helpCenter`)}
+                        {t('global_settings')}
                     </TabLabel>
                 </TabItem>
             </Stack>
