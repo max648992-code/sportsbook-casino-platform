@@ -48,6 +48,17 @@ export const allLangs = [
         }
     },
     {
+        label: 'ភាសាខ្មែរ (Khmer)',
+        value: 'km',
+        systemValue: merge(enUSDate, enUSDataGrid, enUSCore),
+        adapterLocale: enUSAdapter,
+        icon: 'flagpack:kh',
+        numberFormat: {
+            code: 'km-KH',
+            currency: 'KHR'
+        }
+    },
+    {
         label: 'French',
         value: 'fr',
         systemValue: merge(frFRDate, frFRDataGrid, frFRCore),
