@@ -8,7 +8,8 @@ import HttpsIcon from '@mui/icons-material/Https';
 import { Box, IconButton, InputAdornment, Stack, Typography } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
-import { updatePassword } from 'api';
+import { supabase } from 'lib/supabase';
+import { useAuth } from 'hooks/use-auth-context';
 import ColorButton from 'components/ColorButton';
 import FormProvider, { RHFTextField } from 'components/hook-form';
 import { useSnackbar } from 'components/snackbar';
@@ -37,6 +38,7 @@ type FormValues = {
 const SetPassword = ({ setOpen }: { setOpen: (open: string | null) => void }) => {
     const { t } = useTranslate();
     const { enqueueSnackbar } = useSnackbar();
+    const { user } = useAuth();
     const [showOldPassword, setShowOldPassword] = useState<boolean>(false);
     const [showPassword, setShowPassword] = useState<boolean>(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState<boolean>(false);
@@ -51,12 +53,16 @@ const SetPassword = ({ setOpen }: { setOpen: (open: string | null) => void }) =>
 
     const onSubmit = async (data: FormValues) => {
         try {
-            const payload = {
-                oldPassword: data.old_password,
-                newPassword: data.password
-            };
+            if (!user?.phone) throw new Error('Your signed-in phone number is unavailable. Please sign in again.');
 
-            await updatePassword(payload);
+            const { error: signInError } = await supabase.auth.signInWithPassword({
+                phone: user.phone,
+                password: data.old_password
+            });
+            if (signInError) throw new Error('Current password is incorrect.');
+
+            const { error: updateError } = await supabase.auth.updateUser({ password: data.password });
+            if (updateError) throw updateError;
             enqueueSnackbar('Password updated successfully!', { variant: 'success' });
             setOpen(null);
         } catch (error: any) {
