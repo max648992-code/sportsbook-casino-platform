@@ -40,6 +40,27 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
         }
     };
 
+    const syncPlayerProfile = async (authUser: any) => {
+        const { data: profile, error } = await supabase
+            .from('profiles')
+            .select('user_id, phone, display_name, avatar_url, currency_id, created_at')
+            .eq('user_id', authUser.id)
+            .maybeSingle();
+        if (error) throw error;
+
+        const user = {
+            ...authUser.user_metadata,
+            id: authUser.id,
+            _id: authUser.id,
+            phone: authUser.phone,
+            username: profile?.display_name || authUser.user_metadata?.display_name || '',
+            avatar: profile?.avatar_url || '',
+            currencyId: profile?.currency_id || authUser.user_metadata?.currencyId || null,
+            createdAt: profile?.created_at || authUser.created_at
+        };
+        return user;
+    };
+
     const initialize = useCallback(async () => {
         try {
             void loadSiteSetting();
@@ -58,16 +79,8 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
             const session = data.session;
             if (session?.access_token && session.user) {
                 setSession(session.access_token);
-                dispatch(
-                    loginAction({
-                        accessToken: session.access_token,
-                        user: {
-                            id: session.user.id,
-                            phone: session.user.phone,
-                            ...session.user.user_metadata
-                        }
-                    })
-                );
+                const user = await syncPlayerProfile(session.user);
+                dispatch(loginAction({ accessToken: session.access_token, user }));
             } else {
                 setSession(null);
                 dispatch(logoutAction());
@@ -100,12 +113,8 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
             }
 
             setSession(data.session.access_token);
-            dispatch(
-                loginAction({
-                    accessToken: data.session.access_token,
-                    user: { id: data.user.id, phone: data.user.phone, ...data.user.user_metadata }
-                })
-            );
+            const user = await syncPlayerProfile(data.user);
+            dispatch(loginAction({ accessToken: data.session.access_token, user }));
         },
         [dispatch]
     );
@@ -133,12 +142,8 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
             }
 
             setSession(data.session.access_token);
-            dispatch(
-                loginAction({
-                    accessToken: data.session.access_token,
-                    user: { id: data.user.id, phone: data.user.phone, ...data.user.user_metadata }
-                })
-            );
+            const user = await syncPlayerProfile(data.user);
+            dispatch(loginAction({ accessToken: data.session.access_token, user }));
         },
         [dispatch]
     );
@@ -163,9 +168,29 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
 
     const updateUser = useCallback(
         async (params: any) => {
-            dispatch(updateUserAction(params));
+            const currentUser = store.user;
+            if (!currentUser?.id) throw new Error('Please sign in again before updating your profile.');
+
+            const updates: { display_name?: string; avatar_url?: string } = {};
+            if (typeof params.username === 'string') updates.display_name = params.username.trim();
+            if (typeof params.display_name === 'string') updates.display_name = params.display_name.trim();
+            if (typeof params.avatar_url === 'string') updates.avatar_url = params.avatar_url;
+
+            if (Object.keys(updates).length === 0) return;
+            const { data, error } = await supabase
+                .from('profiles')
+                .update(updates)
+                .eq('user_id', currentUser.id)
+                .select('display_name, avatar_url')
+                .single();
+            if (error) throw error;
+
+            dispatch(updateUserAction({
+                ...(data.display_name !== null ? { username: data.display_name } : {}),
+                ...(data.avatar_url !== null ? { avatar: data.avatar_url } : {})
+            }));
         },
-        [dispatch]
+        [dispatch, store.user]
     );
 
     const logout = useCallback(async () => {
