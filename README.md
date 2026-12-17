@@ -123,7 +123,7 @@ The configured sign-in method is Cambodia phone number + password (normalized to
 
 ### Services that are not included in this frontend repository
 
-The Supabase project connected during development currently has no application tables in the `public` schema. Supabase Auth alone does not implement the separate platform API expected by the existing sportsbook/casino UI. The following still require a documented and authorized backend/provider integration before they can work:
+The connected Supabase project now includes a player `public.profiles` table protected by Row Level Security. Supabase Auth and profiles do not implement the separate platform API expected by the legacy sportsbook/casino UI. An authenticated `platform-status` Edge Function reports integration readiness. The following are not implemented and remain disabled:
 
 - Wallet balances and transaction ledger
 - Deposits, withdrawals, and payment-provider callbacks
@@ -131,7 +131,9 @@ The Supabase project connected during development currently has no application t
 - Casino provider catalog, launch sessions, and game callbacks
 - Admin roles, audit logs, fraud controls, and support operations
 
-Do not simulate real balances, fabricate successful deposits/withdrawals, or accept bets in the browser. Monetary operations must be authorized and recorded server-side with idempotency, audit trails, reconciliation, and appropriate access controls. Real-money gaming must not be enabled until licensing, age/identity controls, geolocation, responsible-gaming safeguards, and payment/provider permissions have been reviewed for every operating jurisdiction.
+Do not simulate real balances, fabricate successful deposits/withdrawals, or accept bets in the browser. The frontend blocks casino, sports betting, deposit, withdrawal, and balance API requests by default, and fails closed when the platform API is missing. The `platform-status` Edge Function is deployed with JWT verification enabled and reports these features as disabled. Monetary operations would require an authorized server, idempotency, audit trails, reconciliation, and strict access controls.
+
+**Cambodia restriction:** The Royal Government of Cambodia announced that all online gambling and online betting, inside or outside casino premises, are strictly prohibited from 30 September 2026. This project must not be enabled for online wagering in Cambodia. See the official [Agence Kampuchea Presse announcement](https://akp.gov.kh/index.php/post/detail/382667). Any non-gambling deployment or use in another jurisdiction requires separate legal review.
 
 ### Deployment checklist
 
