@@ -33,59 +33,12 @@ const SecurityPage = () => {
             title: t('set_password'),
             description: t('create_your_own_password_for_security'),
             buttonText: t('set_password'),
-            warningIcon: true,
+            warningIcon: false,
             onClick: () => setOpenSetting('set-password')
-        },
-        {
-            icon: <EmailIcon />,
-            title: 'Email Verification',
-            description: 'Verify your email address is valid and accessible by you.',
-            buttonText: 'Verify Email',
-            warningIcon: true,
-            onClick: () => setOpenSetting('email-verification')
-        },
-        {
-            icon: <PhoneIcon />,
-            title: 'Phone Number Verification',
-            description: 'Verify your phone number is valid and accessible by you.',
-            buttonText: 'Verify Phone Number',
-            warningIcon: true,
-            onClick: () => setOpenSetting('phone-verification')
         }
     ];
 
-    const sessions = [
-        {
-            device: 'Windows 10 (Chrome 13)',
-            location: 'RU',
-            ip: '188.43.136.222',
-            lastUsed: '9:36:33 AM'
-        },
-        {
-            device: 'Windows 10 (Chrome 13)',
-            location: 'RU',
-            ip: '188.43.136.222',
-            lastUsed: '3:08:17 AM'
-        },
-        {
-            device: 'Windows 10 (Chrome 13)',
-            location: 'RU',
-            ip: '188.43.136.222',
-            lastUsed: '3:05:49 AM'
-        },
-        {
-            device: 'Windows 10 (Chrome 13)',
-            location: 'RU',
-            ip: '188.43.136.222',
-            lastUsed: '3:05:11 AM'
-        },
-        {
-            device: 'Windows 10 (Chrome 13)',
-            location: 'RU',
-            ip: '188.43.136.222',
-            lastUsed: '4/18/2025'
-        }
-    ];
+    const sessions: Array<{ device: string; location: string; ip: string; lastUsed: string }> = [];
 
     return (
         <Box>
@@ -174,6 +127,15 @@ const SecurityPage = () => {
                             </TableRow>
                         </TableHead>
                         <TableBody>
+                            {sessions.length === 0 && (
+                                <TableRow>
+                                    <TableCell colSpan={5} align="center">
+                                        <Typography color="text.secondary">
+                                            Active session details are not available yet.
+                                        </Typography>
+                                    </TableCell>
+                                </TableRow>
+                            )}
                             {sessions.map((session, index) => (
                                 <TableRow
                                     key={index}
