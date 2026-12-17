@@ -54,7 +54,7 @@ const SecurityPage = () => {
                     <Typography fontWeight="bold" sx={{ fontSize: 16 }}>
                         {t('security_setup')}
                     </Typography>
-                    <Chip label="Password controls" color="info" size="small" sx={{ ml: 'auto' }} />
+                    <Chip label={t('password_controls')} color="info" size="small" sx={{ ml: 'auto' }} />
                 </Box>
 
                 <Grid container spacing={1.5}>
