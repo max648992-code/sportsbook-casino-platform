@@ -32,6 +32,7 @@ const LanguageModal = () => {
     const [searchQuery, setSearchQuery] = useState('');
 
     const filteredLanguages = allLangs.filter((language) =>
+        ['en', 'km'].includes(language.value) &&
         `${language.label} ${language.value}`.toLowerCase().includes(searchQuery.trim().toLowerCase())
     );
 
