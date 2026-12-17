@@ -73,14 +73,3 @@ drop trigger if exists set_profiles_updated_at on public.profiles;
 create trigger set_profiles_updated_at
     before update on public.profiles
     for each row execute function public.set_profile_updated_at();
-
--- Backfill users who existed before the profile trigger was installed.
-insert into public.profiles (user_id, phone, display_name, currency_id, created_at)
-select
-    u.id,
-    u.phone,
-    coalesce(u.raw_user_meta_data ->> 'display_name', ''),
-    u.raw_user_meta_data ->> 'currencyId',
-    coalesce(u.created_at, now())
-from auth.users u
-on conflict (user_id) do nothing;
