@@ -24,7 +24,6 @@ import { useTranslate } from 'locales';
 // routes
 import { usePathname, useRouter } from 'routes/hook';
 // hooks
-import { useAuth } from 'hooks/use-auth-context';
 import { Divider, IconButton } from '@mui/material';
 import { CloseOutlined } from '@mui/icons-material';
 
