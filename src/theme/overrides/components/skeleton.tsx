@@ -14,7 +14,7 @@ export default function Skeleton(theme: Theme) {
                     backgroundColor: theme.palette.background.default
                 },
                 rounded: {
-                    borderRadius: theme.shape.borderRadius * 2
+                    borderRadius: Number(theme.shape.borderRadius) * 2
                 }
             }
         }
