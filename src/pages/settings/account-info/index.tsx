@@ -67,10 +67,10 @@ const AccountInfoPage = () => {
                             {t('phone_number')}
                         </Typography>
                         <Typography variant="body1" sx={{ mt: 0.5 }}>
-                            {user?.phone || 'Not available'}
+                            {user?.phone || t('not_available')}
                         </Typography>
                         <Typography variant="caption" color="text.secondary">
-                            This Cambodia phone number is your sign-in ID. Phone changes and email login are not enabled.
+                            {t('phone_signin_notice')}
                         </Typography>
                     </Box>
                 </Stack>           </StyledPaper>
