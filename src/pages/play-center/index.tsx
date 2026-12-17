@@ -20,6 +20,8 @@ const COPY = {
         colorIntro: 'Tap the highlighted color to earn 5 points.',
         target: 'Find this color:',
         blue: 'Blue',
+        colorOptions: ['Red', 'Green', 'Blue', 'Yellow'],
+        colorWrong: 'Try again. Choose the highlighted color.',
         colorDone: 'Nice focus! You earned 5 points.',
         features: 'More ways to enjoy',
         memory: 'Memory challenge',
@@ -51,6 +53,8 @@ const COPY = {
         colorIntro: 'ចុចលើពណ៌ដែលបានបង្ហាញ ដើម្បីទទួលបាន ៥ ពិន្ទុ។',
         target: 'ស្វែងរកពណ៌នេះ៖',
         blue: 'ខៀវ',
+        colorOptions: ['ក្រហម', 'បៃតង', 'ខៀវ', 'លឿង'],
+        colorWrong: 'សូមព្យាយាមម្ដងទៀត។ ជ្រើសរើសពណ៌ដែលបានបង្ហាញ។',
         colorDone: 'ល្អណាស់! អ្នកទទួលបាន ៥ ពិន្ទុ។',
         features: 'វិធីកម្សាន្តបន្ថែម',
         memory: 'ការប្រកួតចងចាំ',
@@ -77,6 +81,7 @@ const PlayCenter = () => {
     const [answer, setAnswer] = useState<number | null>(null);
     const [quizDone, setQuizDone] = useState(false);
     const [colorDone, setColorDone] = useState(false);
+    const [colorWrong, setColorWrong] = useState(false);
     const [memoryMatched, setMemoryMatched] = useState<number[]>([]);
     const [memoryRevealed, setMemoryRevealed] = useState<number[]>([]);
     const [memoryDone, setMemoryDone] = useState(false);
@@ -89,10 +94,14 @@ const PlayCenter = () => {
         }
     };
 
-    const finishColor = () => {
-        if (!colorDone) {
+    const chooseColor = (color: number) => {
+        if (colorDone) return;
+        if (color === 2) {
             setPoints((value) => value + 5);
             setColorDone(true);
+            setColorWrong(false);
+        } else {
+            setColorWrong(true);
         }
     };
 
@@ -129,6 +138,7 @@ const PlayCenter = () => {
         setAnswer(null);
         setQuizDone(false);
         setColorDone(false);
+        setColorWrong(false);
         setMemoryMatched([]);
         setMemoryRevealed([]);
         setMemoryDone(false);
@@ -184,7 +194,16 @@ const PlayCenter = () => {
                                     <Typography color="text.secondary">{t.colorIntro}</Typography>
                                     <Typography fontWeight={700}>{t.target}</Typography>
                                     <Box role="img" aria-label={t.blue} sx={{ width: 1, height: 76, borderRadius: 2, bgcolor: '#1976d2' }} />
-                                    <Button variant="contained" color="primary" onClick={finishColor} disabled={colorDone}>{colorDone ? t.colorDone : t.blue}</Button>
+                                    <Grid container spacing={1}>
+                                        {t.colorOptions.map((option, index) => (
+                                            <Grid key={option} size={{ xs: 6 }}>
+                                                <Button fullWidth variant="outlined" color="inherit" onClick={() => chooseColor(index)} disabled={colorDone} sx={{ borderColor: 'divider', py: 1.2 }}>
+                                                    {option}
+                                                </Button>
+                                            </Grid>
+                                        ))}
+                                    </Grid>
+                                    {colorWrong && !colorDone && <Typography color="text.secondary">{t.colorWrong}</Typography>}
                                     {colorDone && <Typography color="success.main" fontWeight={700}>{t.colorDone}</Typography>}
                                 </Stack>
                             </CardContent>
